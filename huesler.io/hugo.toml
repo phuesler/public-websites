@@ -1,4 +1,4 @@
-baseURL = 'http://www.huesler.io/'
+baseURL = 'https://huesler-informatik.ch/'
 locale = 'en-us'
 title = 'huesler.io'
 disableKinds = ['taxonomy', 'term', 'section']
@@ -6,6 +6,9 @@ disableKinds = ['taxonomy', 'term', 'section']
 [params]
   tagline = 'My 2 cents'
   description = 'A blog written by Patrick Huesler'
+  # Atom ids from the old Jekyll feed. They are only identifiers, so they keep
+  # the old domain to stop feed readers re-announcing every post.
+  feedIDBase = 'http://www.huesler.io'
   [params.author]
     name = 'Patrick Huesler'
     url = 'https://twitter.com/phuesler'

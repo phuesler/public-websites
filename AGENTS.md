@@ -4,6 +4,10 @@ This repo holds Patrick Huesler's public websites. Right now there is only one:
 `huesler.io/`, a personal blog built with [Hugo](https://gohugo.io). It was
 migrated from Jekyll in 2026, and git history holds the Jekyll version.
 
+The blog is served at https://huesler-informatik.ch (also www.). The
+`huesler.io` domain is no longer owned and now points at an unrelated site, so
+never link to it. The repo directory and the site title still carry the old name.
+
 ## Layout
 
 ```
@@ -32,7 +36,8 @@ Run these from `huesler.io/`:
 
 - `make server`: `hugo server --buildDrafts` for local preview at http://localhost:1313
 - `make build`: `hugo --gc --minify`, output goes to `public/` (gitignored)
-- `make deploy`: rsync `public/` to `$deploy_user@$deploy_server:/home/$deploy_user/www/huesler.io/`
+- `make deploy`: rsync `public/` to `$deploy_user@$deploy_server:/home/$deploy_user/www/huesler-informatik.ch/`
+  (on Hostpoint: `deploy_user=mosphere deploy_server=mosphere.ssh.cloud.hostpoint.ch`)
 - `make release`: clean, build, then deploy
 
 Never run `make deploy` or `make release` unless the user explicitly asks. They
@@ -45,7 +50,8 @@ publish the site to the live server.
   an existing post.
 - **The feed lives at `/atom.xml`.** Entry `<id>`s copy the old Jekyll format
   (`http://www.huesler.io/YYYY/MM/DD/slug`) so feed readers don't re-announce
-  old posts. `baseURL` stays `http://` for that reason.
+  old posts. They come from `params.feedIDBase`, not `baseURL`. They are
+  identifiers, not links, so keep the old domain there.
 - **Static assets keep their paths** under `/public/`. Posts link to them by
   absolute path.
 
