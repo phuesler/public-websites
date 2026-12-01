@@ -1,17 +1,17 @@
 # AGENTS.md
 
 This repo holds Patrick Huesler's public websites. Right now there is only one:
-`huesler.io/`, a personal blog built with [Hugo](https://gohugo.io). It was
+`huesler-informatik.ch/`, a personal blog built with [Hugo](https://gohugo.io). It was
 migrated from Jekyll in 2026, and git history holds the Jekyll version.
 
-The blog is served at https://huesler-informatik.ch (also www.). The
-`huesler.io` domain is no longer owned and now points at an unrelated site, so
-never link to it. The repo directory and the site title still carry the old name.
+The blog is served at https://huesler-informatik.ch (also www.). It used to
+live at `huesler.io`, but that domain is no longer owned and now points at an
+unrelated site, so never link to it.
 
 ## Layout
 
 ```
-huesler.io/
+huesler-informatik.ch/
   hugo.toml          Site config: permalinks, pagination, Atom output, sidebar menu
   .tool-versions     Pinned Hugo extended version (installed via asdf)
   content/posts/     Blog posts, one Markdown file per post
@@ -32,7 +32,7 @@ The theme is a port of [Lanyon](https://github.com/poole/lanyon), with
 
 ## Commands
 
-Run these from `huesler.io/`:
+Run these from `huesler-informatik.ch/`:
 
 - `make server`: `hugo server --buildDrafts` for local preview at http://localhost:1313
 - `make build`: `hugo --gc --minify`, output goes to `public/` (gitignored)
@@ -48,10 +48,9 @@ publish the site to the live server.
 - **Post URLs** are `/YYYY/MM/DD/slug/`, matching the old Jekyll site. They
   come from `date` and `slug` in the front matter, so don't change either on
   an existing post.
-- **The feed lives at `/atom.xml`.** Entry `<id>`s copy the old Jekyll format
-  (`http://www.huesler.io/YYYY/MM/DD/slug`) so feed readers don't re-announce
-  old posts. They come from `params.feedIDBase`, not `baseURL`. They are
-  identifiers, not links, so keep the old domain there.
+- **The feed lives at `/atom.xml`.** Entry `<id>`s are
+  `https://huesler-informatik.ch/YYYY/MM/DD/slug`, built from `baseURL`. Changing
+  `baseURL` or the id format makes feed readers re-announce every post.
 - **Static assets keep their paths** under `/public/`. Posts link to them by
   absolute path.
 
